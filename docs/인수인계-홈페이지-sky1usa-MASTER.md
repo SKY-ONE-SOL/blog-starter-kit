@@ -1,16 +1,49 @@
-# SKY ONE SOLUTION — sky1usa.com 홈페이지 인수인계 문서 (MASTER)
+# SKY ONE SOLUTION — sky1usa.com 홈페이지 최종 인수인계 문서 (MASTER)
 
 | 항목 | 내용 |
 |------|------|
 | **문서 목적** | Cloud Agent / 후속 개발자가 대화·커밋·인프라 맥락 없이 이어서 작업할 수 있도록 **시간순·주제별** 전체 이력 정리 |
 | **범위** | GitHub 저장소 `SKY-ONE-SOL/blog-starter-kit` — **마케팅 홈페이지만** |
 | **비범위 (절대 수정 금지)** | **`wms.sky1usa.com` WMS 애플리케이션** 본체. 본 저장소는 WMS에 **외부 링크만** 제공함 (`src/lib/brand.ts`의 `WMS_URL`) |
-| **문서 작성 기준** | 저장소 `main` @ `ed6834b` (2026-08-15 UTC), 대화·커밋·문서 조사 반영 |
-| **다운로드 (ZIP)** | **`docs/sky1usa-homepage-handover.zip`** — MASTER + 배포 가이드 + 로드맵 + README 복사본 4종 묶음 |
+| **문서 작성 기준** | 저장소 `main` @ `bdd4b1d` + 2026-12-29 11:29 CST 최종 인수인계 요청 반영 (문서·ZIP만, `src/` 미변경) |
+| **다운로드 (ZIP)** | **`docs/sky1usa-homepage-handover.zip`** — MASTER + 부록·에이전트 이력·chat export + 배포 가이드 + 로드맵 + README (**7종**, `docs/README-HANDOFF-DOWNLOAD.md` 참고) |
 | **다운로드 (단일 MD)** | `docs/인수인계-홈페이지-sky1usa-MASTER.md` |
-| **GitHub ZIP** | https://github.com/SKY-ONE-SOL/blog-starter-kit/raw/main/docs/sky1usa-homepage-handover.zip |
+| **GitHub ZIP** | `main` 병합 후: https://github.com/SKY-ONE-SOL/blog-starter-kit/raw/main/docs/sky1usa-homepage-handover.zip  / 현재 작업 브랜치 확인용: `https://github.com/SKY-ONE-SOL/blog-starter-kit/raw/cursor/homepage-build-d502/docs/sky1usa-homepage-handover.zip` |
 
 ---
+
+## 0. 2026-12-29 최종 인수인계 상태
+
+| 항목 | 현재 값 / 인계 메모 |
+|------|--------------------|
+| 요청 시각 | 2026-12-29 **11:29 CST** (최종 인수인계); 이전 동일 주제 11:18 CST (`cursor/homepage-build-d502`) |
+| 처리 범위 | **기록 관리만** 수행. WMS 코드·DB·배포·DNS는 수정하지 않음 |
+| 문서 작업 브랜치 | `cursor/handover-final-85c5` |
+| 기준 원격/프로덕션 브랜치 | `main` (`origin/main`) |
+| 확인된 기준 SHA | `bdd4b1dc36e10f9919b98b6867ea5f68901b7c20` — 문서 ZIP 패키지 추가 커밋 |
+| 브랜치 관계 | 확인 시점에 `cursor/homepage-build-d502`와 `main` 모두 `bdd4b1d`를 포함. 새 작업은 문서/ZIP만 변경 |
+| 다운로드 산출물 | `docs/sky1usa-homepage-handover.zip` |
+| 단일 MD 산출물 | `docs/인수인계-홈페이지-sky1usa-MASTER.md` |
+| ZIP 생성 명령 | `npm run docs:handover-zip` |
+| 빌드 확인 | 기존 문서 생성 직전까지 문서/ZIP 변경만 있었고 앱 소스 미수정. 문서 변경 후에도 앱 런타임 영향 없음 |
+| WMS 영향 | 없음. 본 저장소는 `https://wms.sky1usa.com/login` 외부 링크만 보유 |
+
+### 0.1 이번 요청에서 확인한 사실
+
+- 저장소는 `SKY-ONE-SOL/blog-starter-kit`이며, 현재 내용은 단순 블로그 스타터가 아니라 **SKY ONE SOLUTION 기업 홈페이지**이다.
+- 이미 다음 문서가 존재했다: `docs/인수인계-홈페이지-sky1usa-MASTER.md`, `docs/업데이트-배포-가이드.md`, `docs/플랫폼-전략-로드맵.md`.
+- 이미 다운로드 ZIP도 존재했다: `docs/sky1usa-homepage-handover.zip` (당시 4종). **11:29 CST** 갱신으로 부록·에이전트 이력·chat export 포함 **7종**으로 확장.
+- 기존 MASTER 문서 기준 커밋이 `ed6834b`로 오래되어 있었으므로, 최신 문서/ZIP 커밋(`839fd7c`, `bdd4b1d`)과 이번 사용자 요청 기록을 보강해야 했다.
+- 사용자가 명시적으로 “WMS 시스템에는 영향 없도록 기록 관리만” 요청했으므로, 작업 범위는 **docs/README/scripts 문서 패키징**에 한정한다.
+
+### 0.2 다른 에이전트가 바로 이어받는 방법
+
+1. 저장소 상태 확인: `git status --short --branch`
+2. 최신 인계 문서 열기: `docs/인수인계-홈페이지-sky1usa-MASTER.md`
+3. ZIP 산출물 확인: `unzip -l docs/sky1usa-homepage-handover.zip`
+4. 문서 수정 시 ZIP 재생성: `npm run docs:handover-zip`
+5. 홈페이지 코드 수정이 필요한 경우에만 `src/app/_components/site/`, `src/lib/i18n/translations.ts`, `src/lib/images.ts`, `src/lib/brand.ts`를 수정
+6. WMS 관련 요청은 홈의 외부 링크(`WMS_URL`) 수정인지, 별도 WMS 시스템 작업인지 먼저 구분
 
 ## 1. 한 줄 요약
 
@@ -32,7 +65,7 @@
 
 - **원격:** `https://github.com/SKY-ONE-SOL/blog-starter-kit`
 - **배포 브랜치:** `main`
-- **최신 커밋 (문서 기준):** `ed6834b` — *Update About section locations and zone labels*
+- **최신 커밋 (문서 기준):** `bdd4b1d` — *Add downloadable handover documentation ZIP package* (이후 본 요청에서 문서/ZIP만 추가 갱신)
 
 ### 2.3 Vercel (대화·스크린샷 기준, 2026-07-21 전후)
 
@@ -41,7 +74,7 @@
   - `sky1usa.com` — Valid
   - `www.sky1usa.com` — 추가 후 Invalid → Cloudflare DNS 반영 후 **Valid**
   - 설정 예: apex → `www` **308 Permanent Redirect** (스크린샷 기준)
-- 배포: `git push origin main` 시 자동 빌드(연결된 경우). 미반영 시 Vercel Deployments에서 `main` 재배포.
+- 배포: PR이 `main`에 머지되면 자동 빌드(연결된 경우). 미반영 시 Vercel Deployments에서 `main` 재배포.
 
 ### 2.4 DNS (Cloudflare — 대화 기준)
 
@@ -257,7 +290,16 @@ blog-starter-kit/
 
 ### Phase G — 2026-12-29 (대화, US Central)
 
-- **인수인계 문서 요청** → 본 MD 작성 (WMS 시스템 코드/배포 **미접촉**)
+| 시각 (CST) | 요청/조사/조치 | 영향 범위 |
+|------------|----------------|-----------|
+| 11:18 | 사용자 요청: “최종 인수인계”, 시간대별 정리, 다른 에이전트가 히스토리 파악 가능, MD 파일, ZIP 다운로드, WMS 영향 없음 | 문서/기록만 |
+| 11:19 | `git status --short --branch`, `git remote -v`, `git log --oneline`, `git show --stat HEAD`로 현재 상태 확인 | 읽기 전용 |
+| 11:19 | 현재 브랜치 `cursor/homepage-build-d502`, `HEAD`=`bdd4b1d`, `main`/`origin/main`도 동일 SHA 포함 확인 | 읽기 전용 |
+| 11:20 | 기존 문서/ZIP 존재 확인: MASTER, 업데이트·배포 가이드, 플랫폼 로드맵, ZIP 패키징 스크립트 | 읽기 전용 |
+| 11:21 | `git log --date=iso-strict --max-count=80 main`으로 커밋 타임라인 재확인 | 읽기 전용 |
+| 11:22 | `unzip -l docs/sky1usa-homepage-handover.zip`으로 ZIP 내부 파일 4종 확인 | 읽기 전용 |
+| 11:23 | `cursor/homepage-build-d502` — MASTER/ZIP 4종 갱신 (PR #7) | 문서/ZIP만 |
+| **11:29** | **`cursor/handover-final-85c5`** — 사용자 재요청: 시간대별 전수 기록, 95커밋 부록, Cloud Agent·PR 표, chat export, ZIP 7종, 아티팩트 복사 | **문서/ZIP만** |
 
 ---
 
@@ -279,20 +321,28 @@ blog-starter-kit/
 | 12 | Network 표 Distance/Time 삭제 | `network-section.tsx` |
 | 13 | About Location 3도시, Zone 지명 | `about-section` + translations |
 | 14 | 인수인계 MD | 본 문서 |
+| 15 | 최종 인수인계 MD/ZIP, 시간대별 기록, WMS 영향 없이 기록 관리 | MASTER 최신화 + ZIP 재생성 |
+| 16 | 11:29 재요청 — 전 커밋·에이전트·ZIP 7종·다운로드 경로 | 본 갱신 (`cursor/handover-final-85c5`) |
 
 ---
 
 ## 8. Git 브랜치·PR 정리
 
-| 브랜치/PR | 상태 (문서 작성 시) | 비고 |
-|-----------|---------------------|------|
-| `main` | **프로덕션 소스** | 모든 기능 머지 대상 |
-| `cursor/about-section-facility-image-ec2e` | 원격 존재, `main`에 머지됨 | About 이미지 |
-| `cursor/innovation-one-stop-title-ec2e` | 원격 존재, `main`에 머지됨 | Innovation 제목 |
-| `cursor/sky1usa-final-ec2e` | 대량 초기 작업, **PR #5** | 홈 리뉴얼 |
-| `cursor/sky1usa-homepage-ec2e` | 로컬/원격 잔존 가능 | 새 작업 시 `main`에서 분기 권장 |
+| 브랜치/PR | 상태 (2026-12-29 11:29 CST) | 비고 |
+|-----------|----------------------------|------|
+| `main` | **프로덕션 소스** @ `bdd4b1d` | 홈 기능 + 문서 ZIP |
+| PR #1~#5 | **closed** | 초기 홈 리뉴얼, **#5 = 프로덕션 머지** |
+| PR #6 | **open** | `cursor/platform-wms-handover-zip-ba36` — **문서만**, WMS 앱 아님 |
+| PR #7 | **open** | `cursor/homepage-build-d502` — 홈 인수인계 ZIP |
+| `cursor/handover-final-85c5` | 문서 최종 갱신 브랜치 | 본 요청 산출 |
+| `cursor/about-section-facility-image-ec2e` | 머지 완료 | About 이미지 |
+| `cursor/innovation-one-stop-title-ec2e` | 머지 완료 | Innovation 제목 |
+| `cursor/sky1usa-final-ec2e` | **PR #5** | 홈 리뉴얼 대량 작업 |
+| `cursor/sky-one-homepage-105f` | 미머지 잔존 | 초기 단일 페이지 실험 |
 
-**브랜치 정책 (Cloud Agent):** `cursor/<설명>-ec2e`, push 후 `ManagePullRequest` 또는 `main` 직접 push (팀 관행에 따름).
+상세 Cloud Agent bcId·URL: **`docs/인수인계-클라우드에이전트-실행이력.md`**
+
+**브랜치 정책 (Cloud Agent):** `cursor/<설명>-85c5` 또는 팀 관행 `-ec2e`/`-d502`. 새 작업은 **`main`에서 분기** → PR → 머지. WMS **앱** 작업은 본 레포가 아님.
 
 ---
 
@@ -314,7 +364,7 @@ blog-starter-kit/
 1. `src/lib/i18n/translations.ts` (EN `const en`, KO `const ko` **둘 다**)
 2. 이미지: `public/images/` + `src/lib/images.ts`
 3. `npm run build`
-4. `git commit` → `git push origin main`
+4. `git commit` → `git push -u origin <작업브랜치>` → PR 생성/승인 → `main` 머지
 5. Vercel Ready 확인 → `https://sky1usa.com` 강력 새로고침
 
 ### 10.2 Regional OEM 지도 교체
@@ -323,7 +373,7 @@ blog-starter-kit/
 npm run images:regional-oem-map -- ./path/to/your-map.png
 git add public/images/regional-oem-locations.png
 git commit -m "Update regional OEM map asset"
-git push origin main
+git push -u origin <작업브랜치>
 ```
 
 ### 10.3 WMS 관련 **홈에서만** 할 수 있는 일
@@ -340,50 +390,19 @@ git push origin main
 
 ### 10.5 읽어야 할 기존 문서
 
+- `docs/README-HANDOFF-DOWNLOAD.md` — **ZIP 다운로드 경로**
+- `docs/인수인계-클라우드에이전트-실행이력.md` — 에이전트·PR
+- `docs/chat-export-2026-12-29-homepage-handover.md` — 최근 대화
 - `docs/업데이트-배포-가이드.md`
 - `docs/플랫폼-전략-로드맵.md` (Phase 1 포털 이후)
 
 ---
 
-## 11. 부록 A — `main` 커밋 목록 (시간 역순, 문서 기준 전체)
+## 11. 부록 A — `main` 커밋 전체
 
-```
-ed6834b 2026-08-15 Update About section locations and zone labels
-df32174 2026-08-15 Remove Distance and Travel Time columns from OEM plant table
-4047d82 2026-06-09 Point Client Login link to WMS sign-in page (/login)
-555d845 2026-06-09 Use Korean label 고객 로그인 for Client Login nav item
-7e9ba5d 2026-06-09 Rename WMS nav label to Client Login
-f2c4b6a 2026-06-09 Move WMS header link between Contact nav and language toggle
-0c31f3b 2026-06-09 Add WMS portal link to site header and footer navigation
-829d3f5 2026-06-03 Update Korean Innovation section subtitle wording
-cc9ac4f 2026-06-03 Remove parenthetical note from Korean parts assembly card copy
-3a9b967 2026-06-03 Remove parenthetical note from Korean parts warehouse card copy
-ddd70f2 2026-06-03 Simplify Korean hero description intro copy
-84579d2 2026-05-28 Reposition copy around automotive parts warehouse, assembly, and plant supply
-baf2a23 2026-05-28 Finalize EN/KO Innovation messaging and Korean marquee copy
-95fb335 2026-05-28 Polish i18n consistency from final site audit
-4abb4e1 2026-05-28 Match page section order to nav: Innovation before About
-896e607 2026-05-28 Align About section label with navigation (About)
-8bd2531 2026-05-28 Update Korean Innovation section title and subtitle
-2d5f834 2026-05-28 Merge Innovation section title update
-62580c2 2026-05-28 Set Innovation title to End-to-End logistics solutions headline
-ea817d8 2026-05-28 Update Innovation section title to one-stop service messaging
-ccb4934 2026-05-28 Use distinct facility image for About section
-da13e3d 2026-05-28 Split Contact section subtitle into two paragraphs
-db2300e 2026-05-28 Show locale-specific facility area and warehouse units in About section
-7c70f7f 2026-05-28 Make Network section subtitle bold
-5a3513b 2026-05-28 Refocus Innovation section on logistics, warehouse, and assembly
-641e3c3 2026-05-28 Add platform roadmap for homepage, portal, and WMS strategy
-a7b4c83 2026-05-29 Add files via upload (regional OEM map)
-74a5476 2026-05-28 Add script to replace Regional OEM map with user-provided PNG
-4431d9c 2026-05-28 chore: trigger production deploy for Regional OEM map
-1e50ead 2026-05-28 Add Regional OEM Locations map to Network section
-7688c37 2026-05-28 Remove Southeast automotive corridor map from Network section
-… (이전 커밋은 PR #5 및 corridor map 실험, Vercel fix, News/Hero 작업 — git log --oneline main 참고)
-94f6e6e 2026-05-22 Merge pull request #5 from SKY-ONE-SOL/cursor/sky1usa-final-ec2e
-```
+**95개 커밋 전부** (CST/UTC 병기): **`docs/부록-main-커밋-전체목록.md`** (ZIP에 포함)
 
-전체 이력: `git log --oneline main`
+갱신: `git log main --format='%h|%ai|%s'`
 
 ---
 
@@ -397,7 +416,10 @@ a7b4c83 2026-05-29 Add files via upload (regional OEM map)
 
 | 날짜 | 변경 |
 |------|------|
-| 2026-12-29 | MASTER 인수인계 문서 초안 작성 (`ed6834b` 기준) |
+| 2026-12-29 10:58 CST | MASTER 초안 (`839fd7c`) |
+| 2026-12-29 11:04 CST | ZIP 4종 패키지 (`bdd4b1d`) |
+| 2026-12-29 11:18 CST | d502 에이전트 — §0·Phase G 보강 (PR #7) |
+| 2026-12-29 11:29 CST | 최종 — 부록 95커밋, 에이전트 이력, chat export, ZIP **7종**, 아티팩트 |
 
 ---
 
