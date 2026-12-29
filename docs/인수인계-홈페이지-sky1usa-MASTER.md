@@ -6,7 +6,7 @@
 | **범위** | GitHub 저장소 `SKY-ONE-SOL/blog-starter-kit` — **마케팅 홈페이지만** |
 | **비범위 (절대 수정 금지)** | **`wms.sky1usa.com` WMS 애플리케이션** 본체. 본 저장소는 WMS에 **외부 링크만** 제공함 (`src/lib/brand.ts`의 `WMS_URL`) |
 | **문서 작성 기준** | 저장소 `main` @ `ed6834b` (2026-08-15 UTC), 대화·커밋·문서 조사 반영 |
-| **다운로드 (ZIP)** | **`docs/sky1usa-homepage-handover.zip`** — MASTER + 배포 가이드 + 로드맵 + README 복사본 4종 묶음 |
+| **다운로드 (ZIP)** | **`docs/sky1usa-homepage-handover.zip`** — 홈 4종 · **플랫폼·WMS 통합:** [`skyone-platform-wms-handover-2026-12-29.zip`](./skyone-platform-wms-handover-2026-12-29.zip) + [`인수인계-플랫폼-WMS-통합-MASTER.md`](./인수인계-플랫폼-WMS-통합-MASTER.md) |
 | **다운로드 (단일 MD)** | `docs/인수인계-홈페이지-sky1usa-MASTER.md` |
 | **GitHub ZIP** | https://github.com/SKY-ONE-SOL/blog-starter-kit/raw/main/docs/sky1usa-homepage-handover.zip |
 
@@ -255,9 +255,9 @@ blog-starter-kit/
 | OEM 표 Distance/Travel Time 컬럼 삭제 | `df32174` |
 | About: Opelika/Auburn 추가, Zone A/B/C 지명, 면적 삭제 | `ed6834b` |
 
-### Phase G — 2026-12-29 (대화, US Central)
+### Phase G — 2026-12-29 (대화, America/Chicago)
 
-- **인수인계 문서 요청** → 본 MD 작성 (WMS 시스템 코드/배포 **미접촉**)
+- **인수인계 문서 요청** → 본 MD + [`인수인계-플랫폼-WMS-통합-MASTER.md`](./인수인계-플랫폼-WMS-통합-MASTER.md) + 플랫폼 ZIP (WMS 시스템 코드/배포 **미접촉**)
 
 ---
 
