@@ -35,6 +35,10 @@ Content sourced from the SKY ONE company profile document.
 
 → **[docs/업데이트-배포-가이드.md](docs/업데이트-배포-가이드.md)**
 
+## 인수인계 (에이전트·후속 개발)
+
+→ **[docs/인수인계-홈페이지-sky1usa-MASTER.md](docs/인수인계-홈페이지-sky1usa-MASTER.md)** — 시간순 이력, 인프라, WMS 범위 구분, 파일 맵
+
 ## 플랫폼 전략 (홈페이지 + 고객포털 + WMS)
 
 향후 **고객포털(재고 조회)** · **WMS** · **3PL 확대** 로드맵, 수정 포인트, 인프라 준비 사항:
