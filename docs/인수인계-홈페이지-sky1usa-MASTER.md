@@ -6,7 +6,9 @@
 | **범위** | GitHub 저장소 `SKY-ONE-SOL/blog-starter-kit` — **마케팅 홈페이지만** |
 | **비범위 (절대 수정 금지)** | **`wms.sky1usa.com` WMS 애플리케이션** 본체. 본 저장소는 WMS에 **외부 링크만** 제공함 (`src/lib/brand.ts`의 `WMS_URL`) |
 | **문서 작성 기준** | 저장소 `main` @ `ed6834b` (2026-08-15 UTC), 대화·커밋·문서 조사 반영 |
-| **다운로드** | 저장소 내 경로: `docs/인수인계-홈페이지-sky1usa-MASTER.md` — GitHub에서 Raw/파일 다운로드 가능 |
+| **다운로드 (ZIP)** | **`docs/sky1usa-homepage-handover.zip`** — MASTER + 배포 가이드 + 로드맵 + README 복사본 4종 묶음 |
+| **다운로드 (단일 MD)** | `docs/인수인계-홈페이지-sky1usa-MASTER.md` |
+| **GitHub ZIP** | https://github.com/SKY-ONE-SOL/blog-starter-kit/raw/main/docs/sky1usa-homepage-handover.zip |
 
 ---
 

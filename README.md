@@ -37,7 +37,8 @@ Content sourced from the SKY ONE company profile document.
 
 ## 인수인계 (에이전트·후속 개발)
 
-→ **[docs/인수인계-홈페이지-sky1usa-MASTER.md](docs/인수인계-홈페이지-sky1usa-MASTER.md)** — 시간순 이력, 인프라, WMS 범위 구분, 파일 맵
+→ **[docs/인수인계-홈페이지-sky1usa-MASTER.md](docs/인수인계-홈페이지-sky1usa-MASTER.md)** — 시간순 이력, 인프라, WMS 범위 구분, 파일 맵  
+→ **ZIP 일괄 다운로드:** [docs/sky1usa-homepage-handover.zip](docs/sky1usa-homepage-handover.zip)
 
 ## 플랫폼 전략 (홈페이지 + 고객포털 + WMS)
 
